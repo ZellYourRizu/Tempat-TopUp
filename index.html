@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DadanImut Store 🌸</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+<script>
+/* ============================= */
+/* NOMINAL CARD STYLE */
+/* ============================= */
+
+.nominal-card{
+  padding:12px;
+  border-radius:16px;
+  font-weight:800;
+  color:white;
+  transition:all .3s ease;
+  box-shadow:0 6px 15px rgba(0,0,0,.2);
+}
+
+.nominal-card:hover{
+  transform:scale(1.08);
+}
+
+.nominal-card.active{
+  transform:scale(1.1);
+  box-shadow:0 0 25px rgba(255,255,255,.9);
+}
+
+/* Ripple Effect */
+document.querySelectorAll(".game-card, .payment-card").forEach(card=>{
+  card.addEventListener("click",function(e){
+    let ripple=document.createElement("span");
+    ripple.style.position="absolute";
+    ripple.style.width="100px";
+    ripple.style.height="100px";
+    ripple.style.background="rgba(255,255,255,.6)";
+    ripple.style.borderRadius="50%";
+    ripple.style.top=e.offsetY-50+"px";
+    ripple.style.left=e.offsetX-50+"px";
+    ripple.style.animation="rippleAnim .6s linear";
+    ripple.style.pointerEvents="none";
+    this.appendChild(ripple);
+    setTimeout(()=>ripple.remove(),600);
+  });
+});
+
+/* Ripple animation */
+let style=document.createElement("style");
+style.innerHTML=`
+@keyframes rippleAnim{
+  from{ transform:scale(0); opacity:1;}
+  to{ transform:scale(2); opacity:0;}
+}
+`;
+document.head.appendChild(style);
+
+/* Confetti on submit */
+document.querySelector("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  for(let i=0;i<30;i++){
+    let conf=document.createElement("div");
+    conf.innerHTML="💖";
+    conf.style.position="fixed";
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.top="-10px";
+    conf.style.fontSize=(15+Math.random()*20)+"px";
+    conf.style.animation="confetti 3s linear forwards";
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),3000);
+  }
+});
+
+/* Confetti animation */
+let style2=document.createElement("style");
+style2.innerHTML=`
+@keyframes confetti{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+`;
+document.head.appendChild(style2);
+
+</script>
+body{
+  font-family:'Nunito',sans-serif;
+  overflow-x:hidden;
+  background: linear-gradient(-45deg,#ff9de2,#f472b6,#c084fc,#f9a8d4);
+  background-size:400% 400%;
+  animation:gradientMove 15s ease infinite;
+}
+
+/* ============================= */
+/* FULL DESKTOP OPTIMIZATION */
+/* ============================= */
+
+@media (min-width: 1280px){
+
+  /* Container jadi hampir full layar */
+  .max-w-6xl{
+    max-width: 95vw !important;
+  }
+
+  /* Layout kiri kanan lebih lega */
+  .md\:grid-cols-2{
+    grid-template-columns: 1fr 1.3fr !important;
+  }
+
+  /* Grid game jadi 4 kolom di layar besar */
+  form > .grid{
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  /* Perbesar gambar chibi */
+  .w-72{
+    width: 420px !important;
+  }
+
+  /* Form lebih luas */
+  form{
+    padding: 60px !important;
+  }
+
+  /* Tinggi minimal agar full screen */
+  body{
+    min-height: 100vh;
+  }
+
+}
+
+/* Gradient */
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Sakura */
+@keyframes sakuraFall{
+  0%{transform:translateY(-10vh) rotate(0deg);opacity:1;}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+.sakura{
+  position:fixed;
+  top:-10vh;
+  z-index:0;
+  pointer-events:none;
+  animation:sakuraFall linear infinite;
+}
+
+/* Floating */
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+  100%{transform:translateY(0);}
+}
+.float{ animation:float 4s ease-in-out infinite; }
+
+/* Game Card */
+.game-card{
+  position:relative;
+  padding:22px;
+  border-radius:22px;
+  text-align:center;
+  font-weight:bold;
+  color:white;
+  cursor:pointer;
+  transition:all .4s ease;
+  box-shadow:0 10px 25px rgba(255,105,180,.3);
+}
+..game-card
+  position:relative;
+  padding:14px; /* lebih kecil */
+  border-radius:18px;
+  text-align:center;
+  font-weight:700;
+  font-size:13px; /* teks lebih kecil */
+  color:white;
+  cursor:pointer;
+  transition:all .3s ease;
+  box-shadow:0 6px 18px rgba(255,105,180,.25);
+}
+}
+}
+input:checked + .game-card{
+  box-shadow:0 0 35px rgba(255,255,255,.9);
+  transform:scale(1.08);
+}
+
+/* Tambahan untuk ikon */
+.game-card img{
+  width:60px;
+  margin:auto;
+  margin-bottom:12px;
+  transition:transform .3s ease;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.3));
+}
+.game-card:hover img{
+  transform:scale(1.15) rotate(-5deg);
+}
+
+/* Badge */
+.badge{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:white;
+  color:#ff00cc;
+  font-size:10px;
+  font-weight:900;
+  padding:4px 8px;
+  border-radius:20px;
+}
+/* ============================= */
+/* EXTRA ANIMATION UPGRADE */
+/* ============================= */
+
+/* Glow animasi untuk judul */
+nav h1{
+  animation: glowTitle 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowTitle{
+  from{ text-shadow:0 0 10px #fff, 0 0 20px #ff9de2; }
+  to{ text-shadow:0 0 20px #fff, 0 0 40px #f472b6; }
+}
+
+/* Hero text shimmer */
+section h2{
+  background:linear-gradient(90deg,#fff,#ffd6f5,#fff);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer{
+  to{ background-position:200% center; }
+}
+
+/* Game card breathing effect */
+.game-card{
+  animation: breathing 4s ease-in-out infinite;
+}
+
+@keyframes breathing{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.03); }
+  100%{ transform:scale(1); }
+}
+
+/* Payment card pulse glow */
+.payment-card{
+  animation: paymentGlow 5s ease-in-out infinite;
+}
+
+@keyframes paymentGlow{
+  0%{ box-shadow:0 0 10px rgba(255,255,255,.2); }
+  50%{ box-shadow:0 0 20px rgba(255,255,255,.6); }
+  100%{ box-shadow:0 0 10px rgba(255,255,255,.2); }
+}
+
+/* Tombol topup efek neon */
+button[type="submit"]{
+  animation: neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse{
+  from{ box-shadow:0 0 15px #ff80df; }
+  to{ box-shadow:0 0 35px #ff00cc; }
+}
+
+/* Hover lebih dramatis */
+button:hover,
+.payment-card:hover,
+.game-card:hover{
+  transform:scale(1.08) rotate(-1deg);
+}
+<style>
+body{
+  font-family:'Nunito',sans-serif;
+  overflow-x:hidden;
+  background: linear-gradient(-45deg,#ff9de2,#f472b6,#c084fc,#f9a8d4);
+  background-size:400% 400%;
+  animation:gradientMove 15s ease infinite;
+}
+
+/* ============================= */
+/* FULL DESKTOP OPTIMIZATION */
+/* ============================= */
+
+@media (min-width: 1280px){
+
+  .max-w-6xl{
+    max-width: 95vw !important;
+  }
+
+  .md\:grid-cols-2{
+    grid-template-columns: 1fr 1.3fr !important;
+  }
+
+  /* Desktop grid lebih banyak kolom */
+  form > .grid{
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+
+  .w-72{
+    width: 420px !important;
+  }
+
+  form{
+    padding: 60px !important;
+  }
+
+  body{
+    min-height: 100vh;
+  }
+}
+
+/* Gradient */
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Sakura */
+@keyframes sakuraFall{
+  0%{transform:translateY(-10vh) rotate(0deg);opacity:1;}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+.sakura{
+  position:fixed;
+  top:-10vh;
+  z-index:0;
+  pointer-events:none;
+  animation:sakuraFall linear infinite;
+}
+
+/* Floating */
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+  100%{transform:translateY(0);}
+}
+.float{ animation:float 4s ease-in-out infinite; }
+
+/* ============================= */
+/* GAME CARD (SUDAH DIKECILKAN) */
+/* ============================= */
+
+form > .grid{
+  gap:12px !important;
+}
+
+.game-card{
+  position:relative;
+  padding:12px;
+  border-radius:16px;
+  text-align:center;
+  font-weight:700;
+  font-size:12px;
+  color:white;
+  cursor:pointer;
+  transition:all .3s ease;
+  box-shadow:0 6px 18px rgba(255,105,180,.25);
+}
+
+/* Efek saat dipilih */
+input:checked + .game-card{
+  box-shadow:0 0 25px rgba(255,255,255,.8);
+  transform:scale(1.05);
+}
+
+/* Ikon lebih kecil */
+.game-card img{
+  width:45px;
+  margin:auto;
+  margin-bottom:8px;
+  transition:transform .3s ease;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.3));
+}
+
+.game-card:hover img{
+  transform:scale(1.1) rotate(-5deg);
+}
+
+/* Badge */
+.badge{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:white;
+  color:#ff00cc;
+  font-size:9px;
+  font-weight:900;
+  padding:3px 7px;
+  border-radius:20px;
+}
+<style>
+body{
+  font-family:'Nunito',sans-serif;
+  overflow-x:hidden;
+  background: linear-gradient(-45deg,#ff9de2,#f472b6,#c084fc,#f9a8d4);
+  background-size:400% 400%;
+  animation:gradientMove 15s ease infinite;
+}
+
+/* ============================= */
+/* DESKTOP OPTIMIZATION */
+/* ============================= */
+
+@media (min-width:1280px){
+
+  .max-w-6xl{
+    max-width:95vw !important;
+  }
+
+  .md\:grid-cols-2{
+    grid-template-columns:1fr 1.3fr !important;
+  }
+
+  form > .grid{
+    grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  }
+
+  .w-72{
+    width:420px !important;
+  }
+
+  form{
+    padding:60px !important;
+  }
+
+  body{
+    min-height:100vh;
+  }
+}
+
+/* ============================= */
+/* ANIMATIONS */
+/* ============================= */
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+@keyframes sakuraFall{
+  0%{transform:translateY(-10vh) rotate(0deg);opacity:1;}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+.sakura{
+  position:fixed;
+  top:-10vh;
+  z-index:0;
+  pointer-events:none;
+  animation:sakuraFall linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+  100%{transform:translateY(0);}
+}
+
+.float{
+  animation:float 4s ease-in-out infinite;
+}
+
+/* ============================= */
+/* GAME CARD (KECIL) */
+/* ============================= */
+
+form > .grid{
+  gap:12px !important;
+}
+
+.game-card{
+  position:relative;
+  padding:12px;
+  border-radius:16px;
+  text-align:center;
+  font-weight:700;
+  font-size:12px;
+  color:white;
+  cursor:pointer;
+  transition:all .3s ease;
+  box-shadow:0 6px 18px rgba(255,105,180,.25);
+}
+
+input:checked + .game-card{
+  box-shadow:0 0 25px rgba(255,255,255,.8);
+  transform:scale(1.05);
+}
+
+.game-card img{
+  width:45px;
+  margin:auto;
+  margin-bottom:8px;
+  transition:transform .3s ease;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,.3));
+}
+
+.game-card:hover img{
+  transform:scale(1.1) rotate(-5deg);
+}
+
+.badge{
+  position:absolute;
+  top:8px;
+  right:8px;
+  background:white;
+  color:#ff00cc;
+  font-size:9px;
+  font-weight:900;
+  padding:3px 7px;
+  border-radius:20px;
+}
+
+/* ============================= */
+/* PAYMENT CARD */
+/* ============================= */
+
+.payment-card{
+  padding:10px;
+  border-radius:12px;
+  text-align:center;
+  font-weight:700;
+  font-size:12px;
+  color:white;
+  cursor:pointer;
+  transition:all .3s ease;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+
+.payment-card:hover{
+  transform:scale(1.05);
+}
+
+input:checked + .payment-card{
+  box-shadow:0 0 20px rgba(255,255,255,.8);
+  transform:scale(1.05);
+}
+</style>
+
+</head>
+
+<body class="min-h-screen relative">
+
+<div class="fixed inset-0 bg-pink-900/30 backdrop-blur-sm z-0"></div>
+
+<nav class="bg-white/40 backdrop-blur-lg shadow-xl p-5 text-center relative z-10 rounded-b-3xl">
+  <h1 class="text-3xl font-black text-white float">🌸 DadanImut Store</h1>
+</nav>
+
+<section class="text-center py-12 text-white relative z-10">
+  <h2 class="text-4xl md:text-5xl font-extrabold float">
+    Premium Wibu Top Up 🎮
+  </h2>
+  <p class="mt-4 text-lg">Super Cepat • 100% Aman • Ultra Kawaii 💖</p>
+</section>
+
+<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center px-6 pb-20 relative z-10">
+
+  <!-- Chibi -->
+  <div class="flex justify-center">
+    <img src="https://image2url.com/r2/default/images/1772609581688-1d8509a6-6cac-48b6-bdda-d868a77c853c.png"
+         class="w-72 float drop-shadow-2xl rounded-3xl ring-4 ring-pink-300/50"
+         alt="Chibi Anime Girl">
+  </div>
+
+  <!-- Form -->
+  <form class="bg-white/30 backdrop-blur-xl p-8 rounded-3xl shadow-2xl text-white space-y-6 border border-white/40">
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-5 mt-4">
+
+<!-- 🔫 Battle Royale -->
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-yellow-500 to-orange-600">
+<img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png">
+<p>PUBG Mobile</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-gray-700 to-black">
+<img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+<p>Call of Duty Mobile</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-orange-400 to-red-500">
+<img src="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+<p>Free Fire</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-red-500 to-pink-600">
+<img src="https://cdn-icons-png.flaticon.com/512/681/681494.png">
+<p>Apex Legends Mobile</p>
+</div>
+</label>
+
+<!-- ⚔️ MOBA -->
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-blue-500 to-indigo-600">
+<span class="badge">POPULER</span>
+<img src="https://cdn-icons-png.flaticon.com/512/361/361998.png">
+<p>Mobile Legends</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-purple-600 to-blue-700">
+<img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png">
+<p>LoL Wild Rift</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-green-500 to-teal-600">
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+<p>Arena of Valor</p>
+</div>
+</label>
+
+<!-- 🧙 RPG -->
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-pink-500 to-fuchsia-600">
+<img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png">
+<p>Genshin Impact</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-rose-400 to-pink-600">
+<img src="https://cdn-icons-png.flaticon.com/512/1828/1828919.png">
+<p>Honkai Star Rail</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-gray-500 to-gray-800">
+<img src="https://cdn-icons-png.flaticon.com/512/854/854878.png">
+<p>Black Desert Mobile</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-amber-600 to-yellow-700">
+<img src="https://cdn-icons-png.flaticon.com/512/616/616494.png">
+<p>Elder Scrolls Blades</p>
+</div>
+</label>
+
+<!-- 🧩 Casual -->
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-pink-400 to-red-400">
+<img src="https://cdn-icons-png.flaticon.com/512/3043/3043910.png">
+<p>Candy Crush</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-yellow-400 to-orange-500">
+<img src="https://cdn-icons-png.flaticon.com/512/3097/3097144.png">
+<p>Subway Surfers</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-blue-400 to-purple-500">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+<p>Clash Royale</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-red-400 to-pink-500">
+<img src="https://cdn-icons-png.flaticon.com/512/742/742751.png">
+<p>Among Us</p>
+</div>
+</label>
+
+<!-- 🏎 Racing -->
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-blue-600 to-cyan-500">
+<img src="https://cdn-icons-png.flaticon.com/512/744/744465.png">
+<p>Asphalt 9</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-green-600 to-emerald-500">
+<img src="https://cdn-icons-png.flaticon.com/512/69/69524.png">
+<p>EA Sports FC</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-orange-600 to-red-600">
+<img src="https://cdn-icons-png.flaticon.com/512/889/889455.png">
+<p>NBA 2K Mobile</p>
+</div>
+</label>
+
+<!-- 🏗 Strategy -->
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-purple-700 to-indigo-700">
+<img src="https://cdn-icons-png.flaticon.com/512/5968/5968853.png">
+<p>Clash of Clans</p>
+</div>
+</label>
+
+<label>
+<input type="radio" name="game" class="hidden">
+<div class="game-card bg-gradient-to-br from-sky-500 to-blue-600">
+<img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png">
+<p>SimCity BuildIt</p>
+</div>
+</label>
+
+</div>
+
+    <!-- User ID -->
+    <div>
+      <label class="font-bold">User ID</label>
+      <input type="text" required
+      class="w-full p-3 mt-2 rounded-2xl bg-pink-200 text-pink-800 font-bold outline-none focus:ring-4 focus:ring-pink-300">
+    </div>
+
+    <!-- Nominal -->
+<div>
+  <label class="font-bold block mb-3">Nominal</label>
+
+  <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+
+    <!-- 💰 Nominal Kecil -->
+    <button type="button" class="nominal-card bg-pink-400">Rp 5K</button>
+    <button type="button" class="nominal-card bg-pink-500">Rp 10K</button>
+    <button type="button" class="nominal-card bg-fuchsia-400">Rp 20K</button>
+    <button type="button" class="nominal-card bg-rose-400">Rp 50K</button>
+
+    <!-- 💎 Nominal Menengah -->
+    <button type="button" class="nominal-card bg-purple-400">Rp 75K</button>
+    <button type="button" class="nominal-card bg-pink-600">Rp 100K</button>
+    <button type="button" class="nominal-card bg-fuchsia-600">Rp 150K</button>
+    <button type="button" class="nominal-card bg-rose-500">Rp 200K</button>
+
+    <!-- 👑 Nominal Sultan -->
+    <button type="button" class="nominal-card bg-indigo-500">Rp 250K</button>
+    <button type="button" class="nominal-card bg-indigo-600">Rp 300K</button>
+    <button type="button" class="nominal-card bg-violet-600">Rp 500K</button>
+    <button type="button" class="nominal-card bg-gradient-to-r from-yellow-400 to-orange-500 font-black">Rp 1.000K 👑</button>
+
+  </div>
+</div>
+    
+    <!-- ============================= -->
+<!-- METODE PEMBAYARAN LENGKAP -->
+<!-- ============================= -->
+
+<div>
+  <label class="font-bold block mb-3">Metode Pembayaran</label>
+
+  <div class="space-y-6">
+
+    <!-- 🏦 BANK TRANSFER -->
+    <div>
+      <p class="font-semibold mb-2">🏦 Bank Transfer</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-blue-600">BCA</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-blue-500">BRI</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-yellow-500">Mandiri</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-green-600">BNI</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-red-500">CIMB Niaga</div></label>
+      </div>
+    </div>
+
+    <!-- 💳 E-WALLET -->
+    <div>
+      <p class="font-semibold mb-2">💳 E-Wallet</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-sky-500">DANA</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-purple-600">OVO</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-green-500">GoPay</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-orange-500">ShopeePay</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-red-600">LinkAja</div></label>
+      </div>
+    </div>
+
+    <!-- 💰 VIRTUAL ACCOUNT -->
+    <div>
+      <p class="font-semibold mb-2">💰 Virtual Account</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-blue-700">BCA VA</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-blue-500">BRI VA</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-yellow-600">Mandiri VA</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-green-700">BNI VA</div></label>
+      </div>
+    </div>
+
+    <!-- 🛒 RETAIL -->
+    <div>
+      <p class="font-semibold mb-2">🛒 Retail</p>
+      <div class="grid grid-cols-2 gap-3">
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-red-500">Alfamart</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-blue-500">Indomaret</div></label>
+      </div>
+    </div>
+
+    <!-- 📱 QRIS -->
+    <div>
+      <p class="font-semibold mb-2">📱 QRIS</p>
+      <div class="grid grid-cols-2 gap-3">
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-purple-600">QRIS All Payment</div></label>
+      </div>
+    </div>
+
+    <!-- 📲 PULSA -->
+    <div>
+      <p class="font-semibold mb-2">📲 Pulsa</p>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-red-600">Telkomsel</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-blue-600">XL</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-yellow-500">Indosat</div></label>
+        <label><input type="radio" name="payment" class="hidden">
+          <div class="payment-card bg-black">Tri (3)</div></label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+    <button type="submit"
+    class="w-full bg-gradient-to-r from-pink-500 to-fuchsia-600 py-4 rounded-2xl font-black text-lg shadow-xl hover:scale-105 transition">
+    🚀 Top Up Sekarang
+    </button>
+
+  </form>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  for(let i=0;i<25;i++){
+    let sakura=document.createElement("div");
+    sakura.className="sakura";
+    sakura.innerHTML="🌸";
+    sakura.style.left=Math.random()*100+"vw";
+    sakura.style.fontSize=(15+Math.random()*20)+"px";
+    sakura.style.animationDuration=(6+Math.random()*6)+"s";
+    document.body.appendChild(sakura);
+  }
+});
+</script>
+
+</body>
+</html>
